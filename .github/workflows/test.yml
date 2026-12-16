@@ -40,6 +40,9 @@ jobs:
       - name: Test release tag normalization
         run: bash scripts/release_meta_test.sh
 
+      - name: Test pull request comments
+        run: bash scripts/comment_test.sh
+
   # Integration test that actually installs gomagi on every supported platform.
   install:
     name: Install (${{ matrix.os }})
