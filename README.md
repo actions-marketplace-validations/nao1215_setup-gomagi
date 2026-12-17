@@ -26,18 +26,18 @@ It downloads a prebuilt release binary instead of building from source, so your 
 ```yaml
 - uses: nao1215/setup-gomagi@v0
   with:
-    version: v0.1.0 # default: latest
+    version: v0.8.0 # default: latest
 ```
 
-For reproducible CI, pin an exact version instead of `latest`, so a new gomagi release cannot change what your workflow installs. The version numbers on this page are examples: gomagi has not published a release yet.
+For reproducible CI, pin an exact version instead of `latest`, so a new gomagi release cannot change what your workflow installs.
 
-The version must be `latest`, `vX.Y.Z` or `X.Y.Z` (a pre-release suffix such as `-rc.1` is allowed). Anything else, such as `V0.1.0` or `0.1`, fails the step before any download.
+The version must be `latest`, `vX.Y.Z` or `X.Y.Z` (a pre-release suffix such as `-rc.1` is allowed). Anything else, such as `V0.8.0` or `0.8`, fails the step before any download.
 
 ## Inputs
 
 | Name                 | Default               | Description                                                        |
 | -------------------- | --------------------- | ------------------------------------------------------------------ |
-| `version`            | `latest`              | Release to install: `latest`, `v0.1.0`, or `0.1.0`.                |
+| `version`            | `latest`              | Release to install: `latest`, `v0.8.0`, or `0.8.0`.                |
 | `github-token`       | `${{ github.token }}` | Token for API requests / downloads (avoids rate limiting).         |
 | `install-dir`        | `$HOME/.gomagi/bin`   | Where to install the binary. Added to `PATH`.                      |
 | `verify-checksum`    | `true`                | Verify the archive against `checksums.txt` (SHA-256).              |
@@ -50,13 +50,13 @@ The boolean inputs accept `true`/`false`, `yes`/`no`, `on`/`off` and `1`/`0` in 
 
 | Name          | Description                               |
 | ------------- | ----------------------------------------- |
-| `version`     | Installed version (e.g. `v0.1.0`).        |
+| `version`     | Installed version (e.g. `v0.8.0`).        |
 | `bin-path`    | Absolute path to the `gomagi` binary.     |
 | `install-dir` | Directory the binary was installed into.  |
 
 ## Comment on the pull request
 
-`nao1215/setup-gomagi/comment` posts the Markdown report gomagi writes with `--output report.md` on the pull request. Each later run rewrites that comment instead of adding one, since the report starts with `<!-- gomagi -->`. Run it with `if: always()`, so the comment also comes when the score is below `--min-score` and gomagi fails the step.
+`nao1215/setup-gomagi/comment` posts the Markdown report gomagi writes with `--output report.md` on the pull request; gomagi writes it from v0.8.0 on. Each later run rewrites that comment instead of adding one, since the report starts with `<!-- gomagi -->`. Run it with `if: always()`, so the comment also comes when the score is below `--min-score` and gomagi fails the step.
 
 ```yaml
 permissions:
