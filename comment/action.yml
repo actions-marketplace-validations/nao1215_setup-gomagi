@@ -1,0 +1,32 @@
+name: "gomagi pull request comment"
+description: "Post the Markdown report of gomagi on the pull request, rewriting the comment of an earlier run."
+author: "CHIKAMATSU Naohiro"
+
+branding:
+  icon: "message-square"
+  color: "blue"
+
+inputs:
+  report:
+    description: 'The Markdown report gomagi wrote with "--output report.md".'
+    required: false
+    default: "report.md"
+  github-token:
+    description: "Token that may write pull request comments: give the job pull-requests: write."
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  comment-url:
+    description: "The URL of the comment posted or rewritten, empty when none was."
+    value: ${{ steps.comment.outputs.comment-url }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: comment
+      shell: bash
+      env:
+        INPUT_REPORT: ${{ inputs.report }}
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: bash "${GITHUB_ACTION_PATH}/../scripts/comment.sh"

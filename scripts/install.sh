@@ -218,10 +218,16 @@ extract_archive() {
       if command -v unzip >/dev/null 2>&1; then
         unzip -oq "$archive" -d "$dest"
       elif command -v pwsh >/dev/null 2>&1 || command -v powershell >/dev/null 2>&1; then
-        local ps
+        local ps src="$archive" out="$dest"
         ps="$(command -v pwsh || command -v powershell)"
+        # PowerShell cannot read the POSIX paths of Git Bash, such as the
+        # /tmp of mktemp, so they go to it as C:\... paths.
+        if command -v cygpath >/dev/null 2>&1; then
+          src="$(cygpath -w "$archive")"
+          out="$(cygpath -w "$dest")"
+        fi
         "$ps" -NoProfile -NonInteractive -Command \
-          "Expand-Archive -Path '${archive}' -DestinationPath '${dest}' -Force"
+          "Expand-Archive -Path '${src}' -DestinationPath '${out}' -Force"
       else
         die "cannot extract ${archive}: neither unzip nor PowerShell is available"
       fi
